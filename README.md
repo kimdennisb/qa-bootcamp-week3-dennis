@@ -56,3 +56,11 @@ You should see `1 passed`. Because `pytest.ini` puts `src` on the path, your tes
 from chatbot import ask, all_answers
 from agent import run_agent
 ```
+
+## My Day 12 work
+
+| File | What it does |
+|---|---|
+| `sql/data-quality.sql` | Five queries that check the shop data. Each one finds the rows that break a rule: orders with a customer that doesn't exist, customers sharing an email, order items with quantity below 1, products with negative stock, and orders with no items. |
+| `python_basics/` | My Python practice scripts: `syntax.py` (variables and scope), `conditionals.py` (if / elif / else), `dictionaries.py` (creating and reading dicts), `functions.py` (functions, default values, lambda) and `none.py` (how `None` is falsy). |
+| `src/profile_validator.py` | My Week 2 TypeScript profile validator rewritten in Python. `is_notified(user)` returns the user's `notifications` value, or `False` when `settings` or `notifications` is missing, without any errors. It prints the result for three test users. |
