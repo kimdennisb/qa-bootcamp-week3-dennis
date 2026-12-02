@@ -50,7 +50,7 @@ pip install -r requirements.txt
 pytest
 ```
 
-You should see `1 passed`. Because `pytest.ini` puts `src` on the path, your tests can import the code directly:
+You should see `24 passed and 2 failed. The 2 failures are expected`. Because `pytest.ini` puts `src` on the path, your tests can import the code directly:
 
 ```python
 from chatbot import ask, all_answers
@@ -64,3 +64,26 @@ from agent import run_agent
 | `sql/data-quality.sql` | Five queries that check the shop data. Each one finds the rows that break a rule: orders with a customer that doesn't exist, customers sharing an email, order items with quantity below 1, products with negative stock, and orders with no items. |
 | `python_basics/` | My Python practice scripts: `syntax.py` (variables and scope), `conditionals.py` (if / elif / else), `dictionaries.py` (creating and reading dicts), `functions.py` (functions, default values, lambda) and `none.py` (how `None` is falsy). |
 | `src/profile_validator.py` | My Week 2 TypeScript profile validator rewritten in Python. `is_notified(user)` returns the user's `notifications` value, or `False` when `settings` or `notifications` is missing, without any errors. It prints the result for three test users. |
+
+## My Day 13 work
+
+Run all the tests:
+
+```bash
+pytest tests
+```
+
+Or run one file:
+
+```bash
+pytest tests/test_cart.py
+```
+
+| File | What it covers |
+|---|---|
+| `tests/test_pytest_basics.py` | My code along from the pytest video: asserts, and a parametrized `is_prime` test |
+| `tests/test_profile_validator.py` | Tests for my `is_notified` function: notifications on, no settings, empty settings and notifications off, first as separate tests and then as one parametrized test |
+| `tests/test_api.py` | `GET /products` returns 200 with a `total` above 0, and the first product has a name and a price |
+| `tests/test_cart.py` | Adding a product to a cart works, and adding without a quantity returns 422. Both use the `cart` fixture |
+| `tests/test_shop_data.py` | Checks two data rules in `data/shop.db`: every order has a customer, and no two customers share an email |
+| `tests/conftest.py` | The `cart` fixture creates a cart and deletes it after the test, even if it fails. The `db` fixture opens `shop.db` read only and closes it after |
