@@ -21,17 +21,15 @@ admin = {
 }
 
 def is_notified(user):
- # get the settings dictionary
- settings = user.get("settings")
- # if it is not avalibale return it
- if not settings:
-   return False
- #get the notifications variable if it exists else False
- notifications = settings.get("notifications")
- return notifications if notifications is not None else False
+    # get the settings dictionary, None if it is missing
+    settings = user.get("settings")
+    # no settings or empty settings means not notified
+    if not settings:
+        return False
+    # notifications if it exists, else False
+    return settings.get("notifications", False)
 
 
-print(is_notified(agent))
-print(is_notified(supervisor)) 
-print(is_notified(admin))
+for user in [agent, supervisor, admin]:
+    print(user["username"], is_notified(user))
    
