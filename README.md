@@ -87,3 +87,24 @@ pytest tests/test_cart.py
 | `tests/test_cart.py` | Adding a product to a cart works, and adding without a quantity returns 422. Both use the `cart` fixture |
 | `tests/test_shop_data.py` | Checks two data rules in `data/shop.db`: every order has a customer, and no two customers share an email |
 | `tests/conftest.py` | The `cart` fixture creates a cart and deletes it after the test, even if it fails. The `db` fixture opens `shop.db` read only and closes it after |
+
+Step 1: Add the README section. Paste this at the end of README.md:
+
+## My Day 14 work
+
+Run the regression tests in `tests/`:
+
+```bash
+pytest
+```
+
+Run today's chatbot experiments:
+
+```bash
+pytest experiments/
+```
+
+| File | What it does |
+|---|---|
+| `experiments/test_chatbot_rules.py` | Checks the returns chatbot's answers against my own good/bad labels in two ways: key phrase rules (`rule_check`) and a `difflib` similarity score with a 0.65 threshold. Also a pass at k test that asks question 1 ten times and needs 8 to pass. |
+| `tests/test_agent.py` | Tests the support agent on four requests with four checks each: the right tools were called, the arguments are right, every order has the right status, and it took no more steps than allowed. |
