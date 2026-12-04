@@ -88,7 +88,6 @@ pytest tests/test_cart.py
 | `tests/test_shop_data.py` | Checks two data rules in `data/shop.db`: every order has a customer, and no two customers share an email |
 | `tests/conftest.py` | The `cart` fixture creates a cart and deletes it after the test, even if it fails. The `db` fixture opens `shop.db` read only and closes it after |
 
-Step 1: Add the README section. Paste this at the end of README.md:
 
 ## My Day 14 work
 
@@ -108,3 +107,38 @@ pytest experiments/
 |---|---|
 | `experiments/test_chatbot_rules.py` | Checks the returns chatbot's answers against my own good/bad labels in two ways: key phrase rules (`rule_check`) and a `difflib` similarity score with a 0.65 threshold. Also a pass at k test that asks question 1 ten times and needs 8 to pass. |
 | `tests/test_agent.py` | Tests the support agent on four requests with four checks each: the right tools were called, the arguments are right, every order has the right status, and it took no more steps than allowed. |
+
+
+## My Day 15 work (capstone)
+
+I chose the Toolshop API and the shop database. I marked every known defect as a strict expected failure, so the suite runs with no failures.
+
+Run all the tests:
+
+```bash
+pytest -rx
+```
+
+You should see 34 passed and 15 xfailed
+
+| File | What it covers |
+|---|---|
+| `tests/test_capstone_toolshop_api.py` | An added item is saved in the cart with the right quantity, adding an item without `product_id` or `quantity` returns 422 and leaves the cart empty, and a deleted cart returns 404. Each test gets its own cart from the `cart` fixture |
+| `tests/test_capstone_shop_database.py` | Six data rules in one parametrized test (every order has a customer, every item has a quantity above 0, every order has items, emails are unique, every item points to a product, every price is above 0), every order's total matches its items |
+| `tests/test_shop_data.py` | Marks my two Day 13 data rules as expected failures |
+| `tests/test_agent.py` | Marks the agent's known defects as expected failures, only on the cases that fail |
+
+### Expected failures (known defects)
+
+| Where | Known defect |
+|---|---|
+| shop.db | Orders 1, 24 and 48 point to customers 9003, 9002 and 9001 that don't exist |
+| shop.db | faraji.bello@example.com and neema.achola@example.com are each used by 2 customers |
+| shop.db | Order items 77 and 135 have quantity 0, and 110 and 130 have -2 and -1 |
+| shop.db | Orders 11 and 36 have no items |
+| shop.db | Order 57's total is 477.90 but its items add up to 467.90 |
+| Agent | The refund for order 2001 sends the amount as text ('80') instead of the number 80.0 |
+| Agent | "Cancel order 2002" refunds a delivered order and says it was cancelled, instead of refusing |
+| Agent | "What is the status of order 1003?" cancels the order |
+
+`strict=True` means that if a marked test starts passing, pytest reports it as a failure. That's useful for a known defect because it tells me the defect has been fixed, so I remove the mark instead of leaving an old xfail on a test that now works
